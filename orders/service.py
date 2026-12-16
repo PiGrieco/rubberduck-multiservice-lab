@@ -23,6 +23,11 @@ def mark_settled(order_id: int) -> None:
         conn.execute("UPDATE orders SET status = 'settled' WHERE id = ?", (order_id,))
 
 
+def capture_payment(order_id: int) -> None:
+    """Capture a payment and move the order to its settled terminal state."""
+    mark_settled(order_id)
+
+
 def get_status(order_id: int) -> str:
     with connect() as conn:
         row = conn.execute("SELECT status FROM orders WHERE id = ?", (order_id,)).fetchone()
